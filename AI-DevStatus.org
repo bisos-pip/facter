@@ -1,0 +1,58 @@
+#+title: Development Status & Continuation Handoff
+#+TAGS: me ai aiAndMe
+
+# Provenance (installed once by aiActivity.cs --- not regenerated):
+#   Date:      2026-12-26T00:26:48+00:00
+#   User:      bystar
+#   Templates: /bisos/apps/defaults/ai-templates
+#   Command:   /bisos/venv/py3/devbin/aiActivity.cs -i initiate --activity=bisos-pip
+
+####+BEGIN: b:ai:file/particulars
+* AI Working Context
+  Working Directory: /bisos/git/auth/bxRepos/bisos-pip/facter
+  File: /bisos/git/auth/bxRepos/bisos-pip/facter/AI-DevStatus.org
+  Activity: bisos-pip
+  Companion Docs: AI-WORKFLOW.org, AI-Activity.org, AI-DevStatus.org, README.org
+####+END:
+
+This file is a working-state handoff so development can continue on another
+machine (which has this repo but NOT the developer's =~=). It captures the
+architecture, what works, what is untested and the design decisions made so far.
+
+This file is maintained by Claude. Updates are typically triggered by the
+=/bx-status-update= slash command, after major interactions, or before a release.
+
+Note to a fresh Claude: this file is intentionally sparse at project start.
+Fill in the sections below when asked to update, following the structure provided.
+
+* Current State
+  2026-12-28: the CMDB over facter and siteRegistrars (NetBox in bisos.netbox) is planned centrally in
+  bisos-pip/cmdb AI-WorkPlan.org; its Stage 3 carries the rpyc site binding and the walk.
+  2026-12-28 (2.5): the Materializer (bisos.capability =cbaMaterializer=) selects the
+  variant: =facter-cbs.pcs= declares =collective= and =site= (both systemd); the performer's SAP is bound
+  by =cbaMaterializer.rpycPerfBinding= (loopback on Generic-Public; a sited =site= binding is not
+  implemented). siteRegistrars was done the same way (its own AI-WorkPlan.org 2.1).
+  2026-12-26 (from a bisos-pip/av session; AI-WorkPlan.org Stage 2, 2.1--2.4; not released): facter's RPyC performer is a CBM. The CBS is =facter-cbs.pcs= (sbom =facter-sbom.pcs=,
+  assemble =facter-assemble.cs=, unit =facter-roPerf-sysd.pcs=; renamed from =-cbs-is-np-sysd.cs=,
+  =-sbom.cs=, =-roPerf-sysd.cs=), the leaf =sys/cbm/collective/rpyc/facterPerf/= (bxObjects/bro_rawBisos,
+  gate =available=). The assemble creates both SAPs (=me=, =here=); =facter-assemble.cs -i verify= checks
+  the unit, the loopback listener and a remote =factName=. svcFacter's TCP port is 23005 (banna); the
+  performer listens on loopback and performs only =bisos.facter.facter_csu= commands (bisos.b, 2.3).
+  Materialized and verified on the dev host. Needs =pypiProc.sh -i pkgReInstall= for the new names on PATH.
+  Details: AI-WorkPlan.org 2.2--2.4 Results.
+
+* Architecture
+  [Key components, file structure, entry points]
+
+* What Works
+  [Verified functionality]
+
+* What Is Untested
+  [Known gaps]
+
+* Key Design Decisions
+  [Non-obvious choices and their rationale]
+
+# Local Variables:
+# eval: (setq-local toc-org-max-depth 4)
+# End:

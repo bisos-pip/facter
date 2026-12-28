@@ -131,6 +131,9 @@ def g_extraParams():
 
 cs.invOutcomeReportControl(cmnd=True, ro=True)
 
+# As a performer (facter-roPerf.cs), perform only facter's own commands.
+cs.rpyc.perfCsuList = ['bisos.facter.facter_csu']
+
 
 ####+BEGIN: blee:bxPanel:foldingSection :outLevel 0 :sep nil :title "CmndSvcs" :anchor ""  :extraInfo "Command Services Section"
 """ #+begin_org

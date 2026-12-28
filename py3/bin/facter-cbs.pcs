@@ -1,0 +1,46 @@
+#!/usr/bin/env python
+
+####+BEGIN: b:prog:file/particulars :authors ("./inserts/authors-mb.org")
+""" #+begin_org
+* *[[elisp:(org-cycle)][| Particulars |]]* :: This File, Authors, version
+** This File: /bisos/git/auth/bxRepos/bisos-pip/facter/py3/bin/facter-cbs.pcs
+** File True Name: /bisos/git/auth/bxRepos/bisos-pip/facter/py3/bin/facter-cbs.pcs
+** Authors: Mohsen BANAN, http://mohsen.banan.1.byname.net/contact
+#+end_org """
+####+END:
+
+""" #+begin_org
+* Panel::  [[file:/bisos/panels/bisos-apps/NOTYET/_nodeBase_/fullUsagePanel-en.org]]
+* Overview and Relevant Pointers
+facter-cbs.pcs --- the CBS of facter's RPyC performer (facter-roPerf.cs) as the systemd unit facter.
+cbs: Capability Bundle Specification  -- Based on a cba-sysd.cs seed
+Until 2026-12-26 named facter-cbs-is-np-sysd.cs: an Independent Service, No Data, Platform-BPO only.
+sbom: facter-sbom.pcs; assemble: facter-assemble.cs (both SAPs); unit: facter-roPerf-sysd.pcs.
+The CBM leaf: sys/cbm/collective/rpyc/facterPerf/ (bro_rawBisos).
+Materializers: collective (the platform's own, loopback) and site (reachable on the site's network,
+e.g. for a CMDB; not yet on a sited platform: cbaMaterializer.rpycPerfBinding). Generic-Public: loopback.
+#+end_org """
+
+
+from bisos.capability import cba_sysd_seed
+from bisos.capability import cba_seed
+
+
+cba_seed.setup(
+    seedType="systemd",  # Extend using cba_sysd_seed.setup
+    loader=None,
+    sbom="facter-sbom.pcs",
+    assemble="facter-assemble.cs",
+    materialize=None,
+    materializers={"collective": "systemd", "site": "systemd"},
+)
+
+sysdUnitsListFacter = [
+    cba_sysd_seed.sysdUnit("facter", "facter-roPerf-sysd.pcs")
+]
+
+cba_sysd_seed.setup(
+    sysdUnitsList=sysdUnitsListFacter,
+)
+
+cba_sysd_seed.plantWithWhich("cba-sysd.cs")

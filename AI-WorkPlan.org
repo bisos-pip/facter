@@ -1,0 +1,371 @@
+#+title: Work Plan
+#+DATE: <2026-06-10 Wed 13:54>
+#+AUTHOR: Mohsen BANAN
+#+OPTIONS: toc:4
+#+TAGS: me ai aiAndMe
+
+# Provenance (installed once by aiActivity.cs --- not regenerated):
+#   Date:      2026-12-26T00:26:48+00:00
+#   User:      bystar
+#   Templates: /bisos/apps/defaults/ai-templates
+#   Command:   /bisos/venv/py3/devbin/aiActivity.cs -i initiate --activity=bisos-pip
+
+####+BEGIN: b:ai:file/particulars
+* AI Working Context
+  Working Directory: /bisos/git/auth/bxRepos/bisos-pip/facter
+  File: /bisos/git/auth/bxRepos/bisos-pip/facter/AI-WorkPlan.org
+  Activity: bisos-pip
+  Companion Docs: AI-WORKFLOW.org, AI-Activity.org, AI-DevStatus.org, README.org
+####+END:
+
+####+BEGIN: b:ai:workflow/driver
+*  [[elisp:(revert-buffer)][revert-buffer]] | [[elisp:(toggle-read-only)][read/wr]] | [[elisp:(show-all)][Show-All]]  [[elisp:(org-shifttab)][Overview]]  [[elisp:(progn (org-shifttab) (org-content))][Content]] | [[elisp:(delete-other-windows)][(1)]] | [[elisp:(progn (save-buffer) (kill-buffer))][S&Q]] [[elisp:(save-buffer)][Save]] [[elisp:(kill-buffer)][Quit]] [[elisp:(bury-buffer)][Bury]] [[elisp:(magit)][Magit]]
+*  [[elisp:(org-cycle)][AI Workflow Driver]]  --  *$Emacs*  *^Bash*  /@VS Code/  #prompt-claude  _!submit-claude_
+  State     :: (Refresh, on the Info line, shows the session)
+  Info      :: *[[elisp:(b:ai:workflow/driver/refresh)][$Refresh]]* | *[[elisp:(blee:bnsm:panel-goto "/bisos/panels/bisos-core/bisos-pip/bisos.aiActivity/newStart/_nodeBase_")][$Panel]]* | *[[elisp:(b:vscode:claude/dispatch)][$Transient]]* | *[[elisp:(b:vscode/partnerShow)][$partner]]* | *[[file:/bisos/git/bxRepos/blee/vscode-claude/README.org][$vscode-claude-README]]* | *[[file:/bisos/git/bxRepos/bisos-pip/aiActivity/README.org][$aiActivity-README]]*
+  newStart  :: *[[bashRun:vscodeClaude-assemble.cs -i fullCheck][$setup-check]]* | *[[bashRun:vscodeClaude-assemble.cs -i fullUpdate][$setup]]* | *[[elisp:(b:vscode/init)][$partner-init]]* | [[aiActivity:session-start][#session-start]] | _[[aiActivity:S=session-start][!session-start]]_
+  VS Code   :: *[[bashRunHere:vscode.cs][^vscode.cs]]* | *[[bashRunHere:vscodeClaude.cs][^vscodeClaude.cs]]* | /[[elisp:(b:vscode/fileOpen)][@Visit]]/ | /[[elisp:(b:vscode/rootOpen)][@root-window]]/   <- Ctrl+K Ctrl+E
+  Session   :: *[[elisp:(b:vscode:claude/sessionSelect)][$select-session]]* | [[aiActivity:session-start][#session-start]] | [[aiActivity:session-report][#session-report]] | [[aiActivity:session-summary][#session-summary]] | _[[aiActivity:S=session-start][!session-start]]_
+  Activity  :: *[[bashRunHere:aiActivity.cs][^aiActivity.cs]]* | [[aiActivity:activity-reach][#activity-reach]] | [[aiActivity:activity-report][#activity-report]] | _[[aiActivity:S=activity-reach][!activity-reach]]_
+  Read      :: [[aiActivity:status-read][#status-read]] | [[aiActivity:archive-read][#archive-read]] | [[aiActivity:ai-outputs][#ai-outputs]] | _[[aiActivity:S=status-read][!status-read]]_ | _[[aiActivity:S=archive-read][!archive-read]]_ | _[[aiActivity:S=ai-outputs][!ai-outputs]]_
+  Work      :: [[aiActivity:todo-do][#todo-do]] | [[aiActivity:todo-done][#todo-done]] | _[[aiActivity:S=todo-do][!todo-do]]_ | _[[aiActivity:S=todo-done][!todo-done]]_ | *[[elisp:(b:ai:workflow/driver/aiOutputsVisit)][$Visit-AiOutputs]]*
+  Record    :: [[aiActivity:status-update][#status-update]] | [[aiActivity:archive-update][#archive-update]] | [[aiActivity:context-trim][#context-trim]] | _[[aiActivity:S=status-update][!status-update]]_ | _[[aiActivity:S=archive-update][!archive-update]]_
+  Git       :: [[aiActivity:git-uncommitted-list][#git-uncommitted-list]] | [[aiActivity:git-commit-msg][#git-commit-msg]] | _[[aiActivity:S=git-uncommitted-list][!git-uncommitted-list]]_ | _[[aiActivity:S=git-commit-msg][!git-commit-msg]]_
+  Close     :: [[aiActivity:session-verify][#session-verify]] | [[aiActivity:skills-improve][#skills-improve]] | _[[aiActivity:S=git-commit-walk][!git-commit-walk]]_ | _[[aiActivity:S=git-pull-list-add][!git-pull-list-add]]_
+  newResume :: *[[bashRun:git -C /bxRepos/blee-binders/evolution pull --rebase][$outputs-pull]]* | *[[elisp:(b:ai:workflow/driver/pullListVisit)][$pull-list]]* | *[[bashRun:pipPkgsStatus.cs -i pkgsStatus][$pipPkgsStatus]]* | [[aiActivity:newResume-confirm][#newResume-confirm]] | _[[aiActivity:S=newResume-confirm][!newResume-confirm]]_
+
+####+END:
+
+This Work Plan file drives the AI collaborative development.
+Interactions are broken down into "Stages". Each Stage has a set
+of TODOs that I work with Claude to accomplish.
+
+Note to a fresh Claude: read this file together with AI-WORKFLOW.org,
+AI-Activity.org and AI-DevStatus.org to orient yourself. The =<<Context Confirmation>>=
+TODO below is the standard first step, or use =/bx-session-start= as the automated equivalent.
+TODOs tagged =:ai:= are assigned to Claude. After completing a TODO, summarize results
+under =----- Results: ------= and mark it DONE.
+
+
+* Overview, Purpose and Context
+
+<<Overview>>
+
+Description of the specifics of this particular AI-Activity comes here.
+
+
+* Stage 0: Confirm AI's Understanding of This Repo's Context
+
+Goal: Confirm AI's understanding of the context and capture that in [[Context Confirmation]] TODO.
+
+
+* Stage 0 TODOs
+** +
+** LOOP [#A] <<Context Confirmation>> for AI (typically triggered by /bx-session-start) :aiAndMe:
+SCHEDULED: <2026-06-09 Tue>
+Must be repeated each time a new Claude instance is started here.
+Based on the series of files starting from CLAUDE.md in this repo,
+describe succinctly what you have understood.
+Enumerate explicitly which files you have imported and which you have considered.
+Prompt the user to confirm that the desired/appropriate model (/model) is being used for this project.
+Since this is to be repeated, leave the todo tag as LOOP.
+** -
+
+* Stage 1: Misc Place Holder 
+
+<<Stage 1>>
+
+Goal: A placeholder for misc ideas and TODOs
+
+
+* Stage 1 TODOs (Misc)
+** +
+** TODO [#C] A Placeholder
+** -
+
+
+* Stage 2: Orientation and Consistency Checks For rpyc Services of PyCS as CBMs
+
+<<Stage 2>>
+
+Goal: facter and siteRegistrars as PyCS rpyc services predate our use of CBMs. We now want them
+as optional, standard capabilities (CBMs) on Generic-Public platforms.
+
+This is the first time that PyCS rpyc remote operations (an =-roInv= invoker and an =-roPerf=
+performer) come into an AI-Activity, so new skills are likely needed.
+
+The broader scope is:
+
+- Development of PyCS-rpyc invoker/performer services
+- Uses of PyCS-rpyc invoker/performer services
+- Deployment of PyCS-rpyc performer services as sysd units, and invoker initialization
+
+The narrower scope is:
+
+- Deployment of facter and siteRegistrars as CBMs for PyCS-rpyc performer services as sysd units
+- Initialization of the facter and siteRegistrars invokers by the same CBMs
+- Improvement of panel documentation, READMEs and skills
+
+Decided (Mohsen, 2026-12-26):
+
+- Performers listen on TCP ports. Registering the rpyc services only as Unix sockets was a
+  mistake: banna keeps both, under different names.
+- On Generic-Public platforms a performer listens on localhost only; remote access is opt-in.
+
+Relevant files and repos:
+
+- /bisos/git/bxRepos/bisos-pip/b/py3/panels/bisos.b/bisos.b.cs/_nodeBase_/fullUsagePanel-en.org
+- /bisos/git/bxRepos/bisos-pip/b/py3/bisos/b/cs/ro.py (with =cs.py= =pyRoCmnd= and the CLI
+  remote dispatch, and =rpyc.py= =csPerform= / =csInvoke=)
+- /bisos/git/bxRepos/bisos-pip/banna (=unixSockets.py=, =tcpPorts.py=, =bannaPortNu.py=)
+- /bisos/git/bxRepos/bisos-pip/siteRegistrars
+- /bisos/platform/sys/cbm/collective/rpyc/facterPerf (in =bxObjects/bro_rawBisos=)
+- /bisos/git/bxRepos/bxGenesis/start/rawBisosCBMs/README.org (the CBM catalog)
+
+We want to fill documentation gaps and detect inconsistencies.
+
+* Stage 2 TODOs  -- In Progress
+** +
+** TODO [#A] <<2.1>> Orient AI to [[Stage 2]] :aiAndMe:
+SCHEDULED: <2026-12-26 Sat 01:09>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this
+:BASE: this
+:FOUND: <2026-10-01 Thu 10:32>
+:END:
+Discuss details with Claude, improve text of [[Stage 2]] . Create additional Stage 2 TODOs.
+----- Results: ------
+<2026-12-26 Sat> Read the files of [[Stage 2]]; discussed; Stage 2 text improved, 2.2--2.8 added.
+How it works today: a unit's role is its name (=facter-roPerf.cs=, =facter-roInv.cs=, symlinks to
+=facter-svc.cs=; =csMuIsPerformer()= / =csMuIsInvoker()=). Each side keeps a SAP as file-params at
+=/bisos/var/cs/ro/sap/<rosmu>/<perfName>/<svcName>/<perfModel>/= (=perfIpAddr=, =perfPortNu=, ...),
+=rosmu= being the unit's own name. =facter-assemble.cs -i fullUpdate= creates the performer's SAP
+(perfName =me=); the sysd unit runs =facter-roPerf.cs --svcName=svcFacter -i csPerformer= (an rpyc
+=ThreadedServer=); =facter-roInv.cs --perfName=X -i <cmnd>= reads its SAP and calls =csInvoke=.
+Found (checked unless said):
+1. The performer cannot start: banna has =svcFacter=, =svcSiteRegBox=, =svcSiteRegContainer=,
+   =svcSiteRegistrars= as 22222001--22222004 in =unixSockets.py= only, =bannaPortNuOf= returns them
+   as the port (hard-coded, not from the registry) and =csPerform= binds TCP: binding 22222004
+   raises =OverflowError: port must be 0-65535=. -> [[2.2]]
+2. =siteRegistrars-roPerf-sysd.cs= imports =bisos.debian.systemdSeed=, which is gone (ImportError);
+   facter moved to =systemd_seedInfo= in 1.34. Nor has it the =python <path>= ExecStart of 1.33. -> [[2.5]]
+3. The leaf =rpyc/facterPerf= has only a blank README; the walk does not cover =rpyc/=. -> [[2.4]], [[2.6]]
+4. Nothing initializes the invoker: its SAP is only an example line (=inv_sapCreate=, perfName
+   =here=). =/bisos/var/cs/ro/sap= does not exist on this host. -> [[2.4]]
+5. =accessControl= is the value =placeholder=; =csInvoke= connects with =allow_public_attrs=;
+   =ThreadedServer(port=)= gives no hostname, so it likely listens on all interfaces (not checked). -> [[2.3]]
+6. Old names: =facter-cbs-is-np-sysd.cs=, =facter-sbom.cs=, the sysd =.cs= (now =-cbs.pcs=,
+   =-sbom.pcs=, =-sysd.pcs=); siteRegistrars' performer is =svcPerfSiteRegistrars.cs=, not =-roPerf=.
+7. Dead or dangling: =facterPerfSysd.py= (an older unit writer with a hard-coded bisos3 path, imported
+   by nothing); the =facterCapability= panel link (target missing), and =siteRegistrarCapability=;
+   placeholder classes in =ro.py= (=ROSMU=, =GitSh_*=, =RPyC_*OpAP=, =ro_sapCreateOld=).
+8. The bisos.b.cs panel's SAP path (=rosmu/perfName/perfModel/rosmuSel=) is not the code's
+   (=rosmu/perfName/svcName/perfModel=); its file-params miss =svcName=, =rosmuControl=; its example
+   port 100001 is not a TCP port and it names =/bisos/control/services= (banna is the source); two
+   table rows are "2.A". -> [[2.7]]
+9. The CLI remote path calls =perfNameToRoSapPath(perfName)= without =svcName=: it takes the first
+   service directory there.
+Decided (Mohsen): TCP ports, banna keeping both TCP and Unix-socket entries under different names;
+performers on localhost only on Generic-Public platforms. Both are in [[Stage 2]].
+** TODO [#A] <<2.2>> rpyc transport: TCP ports in banna, both registries, one lookup :aiAndMe:
+:PROPERTIES:
+:ORIGIN: Claude (2.1)
+:IMPORTANCE: High
+:REPO: bisos-pip/banna, bisos-pip/b
+:BASE: this
+:FOUND: <2026-12-26 Sat>
+:END:
+Give =svcFacter=, =svcSiteRegBox=, =svcSiteRegContainer= and =svcSiteRegistrars= TCP ports in
+=tcpPorts.py=, keep the Unix sockets in =unixSockets.py= under different names (decide the naming).
+Make =bannaPortNuOf= read the registry rather than a hard-coded table. Check what else reads
+22222001--22222004. Then a performer binds and an invoker connects on this host.
+----- Results: ------
+<2026-12-26 Sat> Done in bisos-pip/banna (not released), as decided with Mohsen:
+TCP ports 23002--23005, the Unix-socket names =<svcName>_unix=, an unknown name an error.
+- =tcpPorts.py=: =svcSiteRegBox= 23002, =svcSiteRegContainer= 23003, =svcSiteRegistrars= 23004,
+  =svcFacter= 23005 (23xxx: PyCS performers, after =csPlayerPerf= 23001; no =hereIp=).
+- =unixSockets.py=: the four entries renamed =svcSiteRegBox_unix= ... =svcFacter_unix=, numbers kept.
+- =bannaPortNu.py= =bannaPortNuOf=: reads =tcpPorts= (was a hard-coded table); an unknown svcName is a
+  usage error (was ="NOTFOUND"=). Found on the way: since banna 0.42 a single result was unwrapped to
+  a string, and all four callers (=ro.py= =ro_sapCreate=; siteRegistrars' =perfSap.py=,
+  =invSiteRegBox.py=, =invSiteRegContainer.py=) take =results[0]=, i.e. its first character ="2"=.
+  It now always returns a list, as its first recorded output (=['22222004']=) did. Menu chapter retitled.
+- banna's README (a "PyCS RPyC performers" section) and AI-DevStatus.org (a pointer here).
+Readers of 22222001--22222004 otherwise: only recorded example output (facter's panels, the
+=facterCapability= panel, siteRegistrars' captured runs, a copy of facter's panel in bisos-pip/virsh)
+--- for [[2.5]] and [[2.7]]. SAPs already written on other hosts keep their old =perfPortNu= until
+recreated ([[2.4]]).
+Tested: =bannaInfo.cs -i bannaPortNuOf svcFacter= -> =['23005']=; the four together -> =['23002',
+'23003', '23004', '23005']=; =noSuchSvc= -> =EH_Problem_UsageError= (exit status still 0: the known
+=g_csMain= limit); =pyWCmnd= -> =['23005']=, =results[0]= = =23005=; =bannaUnixSocketsNames= -> the four
+=_unix= names; no duplicate =portNu= in =tcpPorts=, no name shared by the two registries;
+=bannaForEtcHosts= unchanged (no =svc= lines).
+Not done: a performer binding and an invoker connecting --- after [[2.3]] (localhost), so that this
+host does not listen on all interfaces meanwhile. A banna release (from the other platform).
+** TODO [#A] <<2.3>> Performer exposure and access control :aiAndMe:
+:PROPERTIES:
+:ORIGIN: Claude (2.1)
+:IMPORTANCE: High
+:REPO: bisos-pip/b
+:BASE: this
+:FOUND: <2026-12-26 Sat>
+:END:
+Performers listen on localhost only on Generic-Public platforms (decided); remote access opt-in,
+by the SAP's =perfIpAddr= or a parameter of =csPerformer=. Verify rpyc's default hostname. Decide
+what replaces =accessControl= =placeholder=, and whether =allow_public_attrs= is needed.
+----- Results: ------
+<2026-12-26 Sat> Done, as decided with Mohsen: the bind address from the SAP;
+=accessControl= =loopback= | =open=; a performer performs only its service's own commands.
+Found: rpyc 6.0.2 =ThreadedServer= with no hostname binds the wildcard (all interfaces);
+=exposed_svcCmnd= ran any command class the performer had, by name (facter's unit runs as root).
+- bisos-pip/b =rpyc.py=: =csPerform(portNu, hostname="127.0.0.1")= passes =hostname=. New
+  =perfCsuList= (module variable): =exposed_svcCmnd= refuses a command whose class is not in one of
+  those modules, or that has =rtInvConstraints= (=noRo=); the refusal is =opError=PermissionProblem=
+  with =errInfo= in the invoker's outcome. Empty (not set): it performs none. A comment on
+  =allow_public_attrs= in =csInvoke=: needed (below).
+- bisos-pip/b =ro.py=: =csPerformer= binds its own SAP's =perfIpAddr= (missing: =127.0.0.1=).
+  =accessControl= =loopback= (also missing, and the old =placeholder=) refuses an address that does not
+  resolve to loopback only; =open= binds =perfIpAddr= as it is; any other value is refused. Remote
+  access thus takes two SAP changes. =ro_sapCreate='s default =accessControl= is now =loopback=.
+- facter =facter-svc.cs=: =cs.rpyc.perfCsuList = ['bisos.facter.facter_csu']= (after
+  =invOutcomeReportControl=, outside the dblocks).
+Tested on this host: =perf_sapCreate= and =inv_sapCreate= (=/bisos/var/cs/ro/sap/= created; =perfPortNu=
+23005, i.e. the 2.2 fix); =csPerformer= listens on =127.0.0.1:23005= only (=ss=); =facter-roInv.cs -i
+factName --perfName=here networking.primary= -> =[{'networking.primary': 'eth0'}]= (the end-to-end run
+2.2 left open). A raw rpyc client: =factName= performed; =bannaPortNuOf=, =ro_sapCreate=, =examples=
+(the .cs's own) and an unknown name refused. Without =allow_public_attrs= the invoker's call fails
+(=AttributeError: cannot access 'isProblematic'=): the performer reads and fills the invoker's
+=cmndOutcome= through its netref, so it stays; it exposes only what the invoker hands its chosen
+performer. =perfIpAddr=0.0.0.0= with =loopback= refused, an unknown =accessControl= refused, =placeholder=
+listens on 127.0.0.1. The performer is stopped; the two SAPs stay (=localhost=, =loopback=).
+Not done / to know: =open= not run on a non-loopback address (deliberately); no authentication (rpyc's
+=SSLAuthenticator=: later). The CLI already keeps =noRo= commands local, so only a raw client met
+the refusal. =inv_sapCreate= without its mandatory =--perfIpAddr= crashes in =applyMethodBasedOnContext=
+(=cmndCallTimeKwArgs()= returns None) instead of a usage error. siteRegistrars' performers set no
+=perfCsuList= yet, so they would refuse everything: [[2.5]]. No release of bisos.b.
+Correction (2.4): =facterJsonOutputBytesToFile= was already =noRo= (=:ro "noCli"=): the CLI runs it
+locally (it fetches remotely itself) and the performer refuses it; it never wrote as root there.
+** TODO [#A] <<2.4>> facter as a CBM: names, rpyc leaf, invoker initialization :aiAndMe:
+:PROPERTIES:
+:ORIGIN: Claude (2.1)
+:IMPORTANCE: Medium
+:REPO: this, bxObjects/bro_rawBisos, bxGenesis/start
+:BASE: this
+:FOUND: <2026-12-26 Sat>
+:END:
+Rename to =facter-cbs.pcs=, =facter-sbom.pcs=, =facter-roPerf-sysd.pcs= (skills =cbm-authorship=,
+=sbom-authoring=, =sysd-pcs-authorship=); drop =facterPerfSysd.py=. Have the assemble set up the
+invoker's SAP too. Plant =collective/rpyc/facterPerf/= (=cbmProc.spcs=, =cbmProc.control= =available=,
+=cbmBootstrap-sbom.pcs=); the catalog row. Then enable and materialize on a test platform.
+----- Results: ------
+<2026-12-26 Sat> Done, as decided with Mohsen: materialized on this dev host; the leaf's
+=cbsSpec= absolute with no bootstrap until a facter release (as av's).
+- facter =py3/bin=: =git mv= =facter-cbs-is-np-sysd.cs= -> =facter-cbs.pcs= (points to the new names; its
+  overview rewritten), =facter-sbom.cs= -> =facter-sbom.pcs=, =facter-roPerf-sysd.cs= ->
+  =facter-roPerf-sysd.pcs= (it lacked =from bisos.debian import systemd_seed=: it printed nothing; now
+  its menu). =bisos/facter/facterPerfSysd.py= removed. The particulars dblocks regenerated in Blee.
+- =facter-assemble.cs=: =roInvSapCreate= (=inv_sapCreate=, perfName =here=, =localhost=); =fullUpdate=
+  runs both SAPs; =verify= (read-only: =systemctl is-active facter=, the performer on loopback only at
+  banna's svcFacter port, a remote =factName os.name=; last line =facter verify: ok|fail=). Their
+  classHead dblocks regenerated in Blee (identical). The example outputs copied from siteRegistrars removed.
+- The =facterCapability= panel: =:icmName= of four dblocks to the new names, regenerated in Blee.
+- bro_rawBisos: leaf =collective/rpyc/facterPerf/= (=cbmProc.spcs=, =cbmProc.control= =available=); its
+  blank README and the loose link =sys/cbm/facter-cbs-is-np-sysd.cs= (old name) removed; AI-DevStatus.org.
+- bxGenesis/start =rawBisosCBMs/README.org=: an =rpyc= table and the facterPerf entry; no longer under
+  "Declared, Not Yet Specified"; the walk scope line.
+- =facterJsonOutputBytesToFile= was already =noRo= (see the 2.3 correction): nothing to change.
+Tested (=py3/bin= first on PATH: the new names are not on PATH before a reinstall): =facter-sbom.pcs= and
+=facter-roPerf-sysd.pcs= menus, its unit file (=ExecStart= the venv's python and =facter-roPerf.cs=);
+=facter-assemble.cs= menu, =fullUpdate=, =verify= (fail before the unit, as expected). At the leaf: menu,
+=cbm_control= (=available=), =cbm_materialize= skipped by the gate, =cbm_verify= skip; then =cbm_enable=,
+=cbm_materialize=: sbom (facter installed, skipped), assemble (both SAPs), =/etc/systemd/system/facter.service=
+written, daemon-reload, restart, enable: =ran: cbs_materialize ok=. Then =systemctl status facter= active
+(running), =ss= =127.0.0.1:23005= only, =cbm_verify= -> =facterPerf verify: ok=, =facter-roInv.cs -i factName
+--perfName=here os.name= -> =[{'os.name': 'Debian'}]=. The gate set back to =available= (the catalog's
+intended gate); the unit stays enabled and running on this host.
+Not done / to know: =pypiProc.sh -i pkgReInstall= (Mohsen) puts the new names on PATH and regenerates
+=setup.py='s scripts; until then the CBS runs only with =py3/bin= on PATH. The unit's =ExecStart= names
+=py3/bin/facter-roPerf.cs= (from that PATH); the same file after the reinstall, through devbin. A facter
+release, then the leaf's bootstrap and a basename =cbsSpec=. The =rpyc= walk: [[2.6]]. The rest of the
+panel (=facterDaemonFullUpdate=, =--cls=sysdUnitFacter=, stale): [[2.7]]. The unit runs as root with
+=WantedBy=default.target= (as before).
+** TODO [#B] <<2.5>> siteRegistrars as a CBM, the same way :aiAndMe:
+:PROPERTIES:
+:ORIGIN: Claude (2.1)
+:IMPORTANCE: Medium
+:REPO: bisos-pip/siteRegistrars, bxObjects/bro_rawBisos, bxGenesis/start
+:BASE: this
+:FOUND: <2026-12-26 Sat>
+:END:
+After [[2.4]]: =systemd_seedInfo= in its sysd unit (it is broken now), the =python <path>= ExecStart,
+=-roPerf= / =-roInv= names for its performer and invokers, the =.pcs= names, and its own rpyc leaf.
+Its Results go in siteRegistrars' own AI-WorkPlan.org.
+----- Results: ------
+<2026-12-28 Mon> Discussed first, then done. Decisions (Mohsen):
+- CapabilityQualifiers decide whether *and how* a capability is materialized; a new qualifier, the
+  *Materializer*: the branch of the CBM tree requesting it (=<bxo>:<realm>/<capabilityType>=), of which the
+  realm is a part (a). Passed as a CS param, accepting changes to =cba_csu.py= / =cba_seed.py= (b). A site
+  leaf lives in the platform's own tree (c). facter: =collective= the platform's own (loopback), =site=
+  reachable on the site's network (d). Generic-Public regression is complete with a dummy site; its
+  registrar's store a bro_ with ignored updates (e).
+- bisos.capability: =cbaMaterializer.py= (the param, =materializerOf=, =realmOf=, =rpycPerfBinding=);
+  =cba_seed.setup(materializers=)=; the =cbs_*= verbs check and forward it; leaves pass it. Its README and
+  AI-DevStatus.org.
+- The term: modelAndTerminology panel, =Materializer=, =Rpyc-Reach=, CapabilityQualifier "whether and how".
+- siteRegistrars: done as its AI-WorkPlan.org [[file:/bisos/git/bxRepos/bisos-pip/siteRegistrars/AI-WorkPlan.org::2.1][2.1]] (the CBS, two leaves
+  =site/rpyc= and =collective/rpyc=, the dummy site =bro_rawBisosSite= and store =bro_rawBisosSiteRegistrars=).
+- facter (follow-up of 2.4): =facter-cbs.pcs= declares =materializers={"collective": "systemd", "site":
+  "systemd"}=; =facter-assemble.cs= =fullUpdate=, =roPerfSapCreate= (now =ro_sapCreate= with the binding)
+  and =verify= take =--materializer=; the leaf's =verifySpec= passes ={materializer}=.
+Tested: =tests/verify.sh= of bisos.capability all PASS; legacy CBSs (facter's before, av's) accept the
+param; facterPerf re-materialized from its leaf (=127.0.0.1=, =loopback=) and =cbm_verify= ok, gate back to
+=available=; siteRegistrars: its 2.1 Results.
+Not done: the =-roPerf= / =-roInv= renames of siteRegistrars (deferred: names in code and SAP paths);
+binding the site's network on a sited platform (=rpycPerfBinding= refuses it); a facter =site= leaf; the
+walk: [[2.6]]. The catalog (bxGenesis/start =rawBisosCBMs/README.org=) has both siteRegistrars leaves.
+** TODO [#B] <<2.6>> Walk the rpyc branch :aiAndMe:
+:PROPERTIES:
+:ORIGIN: Claude (2.1)
+:IMPORTANCE: Medium
+:REPO: bxObjects/bro_rawBisos, bxGenesis/start
+:BASE: this
+:FOUND: <2026-12-26 Sat>
+:END:
+An =ftoBranchProc.spcs= for =collective/rpyc/= with =branchesOrdered=, as =hereWeb= and =induct= have
+(skill =walkable-tree-planting=), and the catalog's walk-scope text.
+Also planned as bisos-pip/cmdb AI-WorkPlan.org 3.2 (central for the CMDB work, 2026-12-28).
+----- Results: ------
+** TODO [#B] <<2.7>> Documentation: the bisos.b.cs panel, facter's README and panel :aiAndMe:
+:PROPERTIES:
+:ORIGIN: Claude (2.1)
+:IMPORTANCE: Medium
+:REPO: bisos-pip/b, this
+:BASE: this
+:FOUND: <2026-12-26 Sat>
+:END:
+Correct the panel's "Services -- Remote Operation" section (finding 8 of [[2.1]]) and describe the
+model as built: names, SAP, performer, invoker, sysd, CBM. Facter's README and panel: as a command,
+as a service, as a CBM. Fix or remove the dangling capability-panel links. Decide the fate of
+=ro.py='s placeholder classes (finding 7).
+----- Results: ------
+** TODO [#B] <<2.8>> A skill for PyCS rpyc services :aiAndMe:
+:PROPERTIES:
+:ORIGIN: Claude (2.1)
+:IMPORTANCE: Medium
+:REPO: bxObjects/aiTemplates-DE
+:BASE: this
+:FOUND: <2026-12-26 Sat>
+:END:
+A new skill (e.g. =pycs-rpyc-services=) once [[2.2]]--[[2.4]] settle it: the rosmu/SAP model, the
+=-roPerf= / =-roInv= names, =csPerformer=, ports from banna, localhost by default, the sysd unit, the
+=rpyc= CBM leaf. In the public skills tree: no proprietary names.
+----- Results: ------
+** -
+
+
+# Local Variables:
+# eval: (setq-local toc-org-max-depth 4)
+# eval: (setq-local org-log-done 'time)
+# End:
