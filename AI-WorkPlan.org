@@ -126,7 +126,8 @@ We want to fill documentation gaps and detect inconsistencies.
 
 * Stage 2 TODOs  -- In Progress
 ** +
-** TODO [#A] <<2.1>> Orient AI to [[Stage 2]] :aiAndMe:
+** DONE [#A] <<2.1>> Orient AI to [[Stage 2]] :aiAndMe:
+CLOSED: [2026-12-28 Mon 05:45]
 SCHEDULED: <2026-12-26 Sat 01:09>
 :PROPERTIES:
 :ORIGIN: Mohsen
@@ -169,7 +170,8 @@ Found (checked unless said):
    service directory there.
 Decided (Mohsen): TCP ports, banna keeping both TCP and Unix-socket entries under different names;
 performers on localhost only on Generic-Public platforms. Both are in [[Stage 2]].
-** TODO [#A] <<2.2>> rpyc transport: TCP ports in banna, both registries, one lookup :aiAndMe:
+** DONE [#A] <<2.2>> rpyc transport: TCP ports in banna, both registries, one lookup :aiAndMe:
+CLOSED: [2026-12-28 Mon 05:45]
 :PROPERTIES:
 :ORIGIN: Claude (2.1)
 :IMPORTANCE: High
@@ -204,7 +206,8 @@ Tested: =bannaInfo.cs -i bannaPortNuOf svcFacter= -> =['23005']=; the four toget
 =bannaForEtcHosts= unchanged (no =svc= lines).
 Not done: a performer binding and an invoker connecting --- after [[2.3]] (localhost), so that this
 host does not listen on all interfaces meanwhile. A banna release (from the other platform).
-** TODO [#A] <<2.3>> Performer exposure and access control :aiAndMe:
+** DONE [#A] <<2.3>> Performer exposure and access control :aiAndMe:
+CLOSED: [2026-12-28 Mon 05:45]
 :PROPERTIES:
 :ORIGIN: Claude (2.1)
 :IMPORTANCE: High
@@ -247,7 +250,8 @@ the refusal. =inv_sapCreate= without its mandatory =--perfIpAddr= crashes in =ap
 =perfCsuList= yet, so they would refuse everything: [[2.5]]. No release of bisos.b.
 Correction (2.4): =facterJsonOutputBytesToFile= was already =noRo= (=:ro "noCli"=): the CLI runs it
 locally (it fetches remotely itself) and the performer refuses it; it never wrote as root there.
-** TODO [#A] <<2.4>> facter as a CBM: names, rpyc leaf, invoker initialization :aiAndMe:
+** DONE [#A] <<2.4>> facter as a CBM: names, rpyc leaf, invoker initialization :aiAndMe:
+CLOSED: [2026-12-28 Mon 05:45]
 :PROPERTIES:
 :ORIGIN: Claude (2.1)
 :IMPORTANCE: Medium
@@ -291,7 +295,8 @@ Not done / to know: =pypiProc.sh -i pkgReInstall= (Mohsen) puts the new names on
 release, then the leaf's bootstrap and a basename =cbsSpec=. The =rpyc= walk: [[2.6]]. The rest of the
 panel (=facterDaemonFullUpdate=, =--cls=sysdUnitFacter=, stale): [[2.7]]. The unit runs as root with
 =WantedBy=default.target= (as before).
-** TODO [#B] <<2.5>> siteRegistrars as a CBM, the same way :aiAndMe:
+** DONE [#B] <<2.5>> siteRegistrars as a CBM, the same way :aiAndMe:
+CLOSED: [2026-12-28 Mon 05:45]
 :PROPERTIES:
 :ORIGIN: Claude (2.1)
 :IMPORTANCE: Medium
@@ -361,6 +366,13 @@ as a service, as a CBM. Fix or remove the dangling capability-panel links. Decid
 A new skill (e.g. =pycs-rpyc-services=) once [[2.2]]--[[2.4]] settle it: the rosmu/SAP model, the
 =-roPerf= / =-roInv= names, =csPerformer=, ports from banna, localhost by default, the sysd unit, the
 =rpyc= CBM leaf. In the public skills tree: no proprietary names.
+Also, found by bisos-pip/cmdb 2.2 (2026-12-28), invoking performers in-process:
+- =cs.ro.roInvokeCmndAtSap(sapPath, rtInv, outcome, cmndClass, **kw)=; it, and =cs.ro='s SAP classes, need a
+  running CS program (the framework's parameters): call it from a =.cs= whose csuList has =bisos.b.cs.ro=.
+- Results are rpyc netref proxies, and the performer allows no public attributes: iterate a dict's keys and
+  index it (no =.items()=); detect dicts and lists by =type(obj).__name__=.
+- A performer's list commands may already return full records (the registrar's =box_unitsList=,
+  =container_unitsListAll=): no per-unit reads.
 ----- Results: ------
 ** -
 
