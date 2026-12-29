@@ -342,6 +342,8 @@ An =ftoBranchProc.spcs= for =collective/rpyc/= with =branchesOrdered=, as =hereW
 (skill =walkable-tree-planting=), and the catalog's walk-scope text.
 Also planned as bisos-pip/cmdb AI-WorkPlan.org 3.2 (central for the CMDB work, 2026-12-28).
 ----- Results: ------
+<2026-12-29 Tue> Done as bisos-pip/cmdb AI-WorkPlan.org 3.2 (its Results): =collective/rpyc/ftoBranchProc.spcs=
+(facterPerf, siteRegistrars), walked by =sysCbmManage.cs= after =site/=.
 ** TODO [#B] <<2.7>> Documentation: the bisos.b.cs panel, facter's README and panel :aiAndMe:
 :PROPERTIES:
 :ORIGIN: Claude (2.1)
