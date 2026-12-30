@@ -43,7 +43,7 @@ def longDescription():
 # b:py3:pypi:setup/version Arguments  :forSys t :forPyPi t :constant "666"
 ####+BEGIN: b:py3:pypi:setup/version :comment "Auto Detected"
 
-# ./pypiUploadVer DID NOT exist -- forPypiVersion=1.35 -- forLocalVersion=0.92 -- constant=NA
+# ./pypiUploadVer DID NOT exist -- forPypiVersion=1.36 -- forLocalVersion=0.92 -- constant=NA
 def pkgVersion():
         return '0.92'
 
@@ -70,17 +70,17 @@ requires = [
 # b:py3:pypi:setup/scripts :comment
 ####+BEGIN: b:py3:pypi:setup/scripts :comment ""
 
-scripts = [ 
-'bin/facter-roInv.cs',
-'bin/facter-roPerf-sysd.pcs',
-'bin/facter-roPerf.cs',
-'bin/facter-sbom.pcs',
-'bin/facter-svc.cs',
+scripts = [
 'bin/facter.cs',
 'bin/facterInv-assemble.cs',
 'bin/facterInv-cbs.pcs',
 'bin/facterPerf-assemble.cs',
 'bin/facterPerf-cbs.pcs',
+'bin/facter-roInv.cs',
+'bin/facter-roPerf.cs',
+'bin/facter-roPerf-sysd.pcs',
+'bin/facter-sbom.pcs',
+'bin/facter-svc.cs',
 ]
 ####+END:
 
