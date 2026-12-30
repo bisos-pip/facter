@@ -1,0 +1,35 @@
+#!/usr/bin/env python
+
+####+BEGIN: b:prog:file/particulars :authors ("./inserts/authors-mb.org")
+""" #+begin_org
+* *[[elisp:(org-cycle)][| Particulars |]]* :: This File, Authors, version
+** This File: /bisos/git/bxRepos/bisos-pip/facter/py3/bin/facterInv-cbs.pcs
+** File True Name: /bisos/git/auth/bxRepos/bisos-pip/facter/py3/bin/facterInv-cbs.pcs
+** Authors: Mohsen BANAN, http://mohsen.banan.1.byname.net/contact
+#+end_org """
+####+END:
+
+""" #+begin_org
+* Panel::  [[file:/bisos/panels/bisos-apps/NOTYET/_nodeBase_/fullUsagePanel-en.org]]
+* Overview and Relevant Pointers
+facterInv-cbs.pcs --- the CBS of facterInv: facter's RPyC invoker (facter-roInv.cs), no unit.
+cbs: Capability Bundle Specification  -- Based on a cba-sysd.cs seed, of type induct
+No sbom (facter-roInv.cs comes with bisos.facter); assemble: facterInv-assemble.cs (the invoker's SAP,
+perfName=here). The CBM leaf: sys/cbm/collective/rpyc/facterInv/ (bro_rawBisos), walked after facterPerf,
+whose performer it reaches. No materializers: an invoker has no binding to choose.
+#+end_org """
+
+
+from bisos.capability import cba_sysd_seed
+from bisos.capability import cba_seed
+
+
+cba_seed.setup(
+    seedType="induct",  # no units: cbs_materialize runs the assemble only
+    loader=None,
+    sbom=None,
+    assemble="facterInv-assemble.cs",
+    materialize=None,
+)
+
+cba_sysd_seed.plantWithWhich("cba-sysd.cs")

@@ -357,6 +357,30 @@ model as built: names, SAP, performer, invoker, sysd, CBM. Facter's README and p
 as a service, as a CBM. Fix or remove the dangling capability-panel links. Decide the fate of
 =ro.py='s placeholder classes (finding 7).
 ----- Results: ------
+** TODO [#A] <<2.9>> facterInv paired with facterPerf: two CBSs, two assembles :aiAndMe:
+SCHEDULED: <2026-12-30 Wed>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:REPO: this, bisos-pip/siteRegistrars, bxObjects/bro_rawBisos, bxGenesis/start
+:FOUND: <2026-12-30 Wed>
+:END:
+Decided with Mohsen: a facterInv leaf paired with facterPerf, each with its own CBS and assemble
+(facterPerf-assemble.cs, facterInv-assemble.cs), the way siteRegistrars is split (its 2.2).
+----- AI Results: ------
+<2026-12-30 Wed> (from a bisos-pip/av session)
+- =py3/bin/=: =facterPerf-cbs.pcs= (systemd, =materializers={"collective": "systemd", "site": "systemd"}=, unit
+  facter) and =facterPerf-assemble.cs= (=roPerfSapCreate=, =fullUpdate=, =verify=: the unit and its binding);
+  =facterInv-cbs.pcs= (induct, no sbom, no materializers) and =facterInv-assemble.cs= (=roInvSapCreate=,
+  =fullUpdate=, =verify=: a remote =factName= through perfName =here=). Derived from =facter-cbs.pcs= and
+  =facter-assemble.cs=, which are removed (=bposActivation=, a no-op, is dropped). Particulars and the
+  facterInv command heads regenerated in Blee; =setup.py= scripts and the facterCapability panel too.
+- bro_rawBisos: =collective/rpyc/facterPerf/= points at the new CBS; =collective/rpyc/facterInv/= is new
+  (gate enabled, after facterPerf in =branchesOrdered=); both with =cbmBootstrap-sbom.pcs=
+  (=pp("bisos.facter")=) and basename =cbsSpec=. bisos.cmdb's =cmdbCollect.py= comment names facterInv.
+Tested here (the clone's =py3/bin= first on PATH): =facterPerf verify: ok=, =facterInv verify: ok=;
+=cbs_qualify= ok for both; =cbm_verify= at both leaves ok.
+Not done: =fullUpdate= and a materialization; the reinstall that puts the new names on PATH; a release,
+which the leaves' bootstraps need.
 ** TODO [#B] <<2.8>> A skill for PyCS rpyc services :aiAndMe:
 :PROPERTIES:
 :ORIGIN: Claude (2.1)

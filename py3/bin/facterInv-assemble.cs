@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """ #+begin_org
-* ~[Summary]~ :: A =CmndSvc= for running the equivalent of facter in py and remotely with rpyc.
+* ~[Summary]~ :: facterInv-assemble.cs --- the assemble of facterInv: facter's RPyC invoker (facter-roInv.cs).
 #+end_org """
 
 ####+BEGIN: b:py3:cs:file/dblockControls :classification "cs-mu"
@@ -28,8 +28,9 @@
 
 ####+BEGIN: b:prog:file/particulars :authors ("./inserts/authors-mb.org")
 """ #+begin_org
-* *[[elisp:(org-cycle)][| Particulars |]]* :: Authors, version
-** This File: /l/pip/siteRegistrars/py3/bin/siteRegistrars-assemble.cs
+* *[[elisp:(org-cycle)][| Particulars |]]* :: This File, Authors, version
+** This File: /bisos/git/bxRepos/bisos-pip/facter/py3/bin/facterInv-assemble.cs
+** File True Name: /bisos/git/auth/bxRepos/bisos-pip/facter/py3/bin/facterInv-assemble.cs
 ** Authors: Mohsen BANAN, http://mohsen.banan.1.byname.net/contact
 #+end_org """
 ####+END:
@@ -50,8 +51,9 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 """ #+begin_org
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
-This a =CmndSvc= for running the equivalent of facter in py and remotely with rpyc.
-With BISOS, it is used in CMDB remotely.
+The assemble of the capability facterInv (facterInv-cbs.pcs; CBM leaf collective/rpyc/facterInv): the
+invoker's SAP, through which facter-roInv.cs reaches this platform's performer as perfName=here. The performer
+is facterPerf (facterPerf-assemble.cs), walked first. Until 2026-12-30 one facter-assemble.cs did both.
 
 ** Status: In use with BISOS
 ** /[[elisp:(org-cycle)][| Planned Improvements |]]/ :
@@ -171,69 +173,22 @@ class examples(cs.Cmnd):
         cmnd = cs.examples.cmndEnter
         # literal = cs.examples.execInsert
 
-        cs.examples.menuChapter('=Activation Commands=')
-        cmnd('bposActivation', comment=" # BPOs Activate")
-        cmnd('roPerfSapCreate', pars=od([('materializer', "bro_rawBisosPlatform:collective/rpyc")]),
-             comment=" # Remote Operations Performer SAP Create, bound as its Materializer says")
+        cs.examples.menuChapter('=The Invoker=')
         cmnd('roInvSapCreate', comment=" # Remote Operations Invoker SAP Create (perfName=here)")
 
         cs.examples.menuChapter('=Full Update=')
-        cmnd('fullUpdate', pars=od([('materializer', "bro_rawBisosPlatform:collective/rpyc")]),
-             comment=" # Create Performer and Invoker SAPs / Activate BPOs")
+        cmnd('fullUpdate', comment=" # The invoker's SAP")
 
         cs.examples.menuChapter('=Verify=')
-        cmnd('verify', pars=od([('materializer', "bro_rawBisosPlatform:collective/rpyc")]),
-             comment=" # Read-only: unit active, performer bound as its Materializer says, a remote factName")
+        cmnd('verify', comment=" # Read-only: the performer here answers a remote factName")
 
         return(cmndOutcome)
 
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "fullUpdate" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "materializer" :argsMin 0 :argsMax 0 :pyInv ""
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "fullUpdate" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<fullUpdate>>  =verify= parsOpt=materializer ro=cli   [[elisp:(org-cycle)][| ]]
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<fullUpdate>>  =verify= ro=cli   [[elisp:(org-cycle)][| ]]
 #+end_org """
 class fullUpdate(cs.Cmnd):
-    cmndParamsMandatory = [ ]
-    cmndParamsOptional = [ 'materializer', ]
-    cmndArgsLen = {'Min': 0, 'Max': 0,}
-
-    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
-    def cmnd(self,
-             rtInv: cs.RtInvoker,
-             cmndOutcome: b.op.Outcome,
-             materializer: typing.Optional[str]=None,  # Cs Optional Param
-    ) -> b.op.Outcome:
-
-        failed = b_io.eh.badOutcome
-        callParamsDict = {'materializer': materializer, }
-        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
-            return failed(cmndOutcome)
-        materializer = csParam.mappedValue('materializer', materializer)
-####+END:
-        if self.cmndDocStr(f""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  A starting point command.
-        #+end_org """): return(cmndOutcome)
-
-        self.captureRunStr(""" #+begin_org
-#+begin_src sh :results output :session shared
-  facter-assemble.cs -i fullUpdate
-#+end_src
-#+RESULTS:
-#+begin_example
-#+end_example
-        #+end_org """)
-
-        bposActivation().pyCmnd()
-        roPerfSapCreate().pyCmnd(materializer=materializer)
-        roInvSapCreate().pyCmnd()
-
-        return cmndOutcome
-
-
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "bposActivation" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
-""" #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<bposActivation>>  =verify= ro=cli   [[elisp:(org-cycle)][| ]]
-#+end_org """
-class bposActivation(cs.Cmnd):
     cmndParamsMandatory = [ ]
     cmndParamsOptional = [ ]
     cmndArgsLen = {'Min': 0, 'Max': 0,}
@@ -250,67 +205,23 @@ class bposActivation(cs.Cmnd):
             return failed(cmndOutcome)
 ####+END:
         if self.cmndDocStr(f""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  A starting point command.
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  The invoker's SAP.
         #+end_org """): return(cmndOutcome)
 
         self.captureRunStr(""" #+begin_org
 #+begin_src sh :results output :session shared
-  facter-assemble.cs -i bposActivation
-#+end_src
-#+RESULTS:
-        #+end_org """)
-
-        print("bposActivation is not applicable.")
-
-        return cmndOutcome
-
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "roPerfSapCreate" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "materializer" :argsMin 0 :argsMax 0 :pyInv ""
-""" #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<roPerfSapCreate>>  =verify= parsOpt=materializer ro=cli   [[elisp:(org-cycle)][| ]]
-#+end_org """
-class roPerfSapCreate(cs.Cmnd):
-    cmndParamsMandatory = [ ]
-    cmndParamsOptional = [ 'materializer', ]
-    cmndArgsLen = {'Min': 0, 'Max': 0,}
-
-    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
-    def cmnd(self,
-             rtInv: cs.RtInvoker,
-             cmndOutcome: b.op.Outcome,
-             materializer: typing.Optional[str]=None,  # Cs Optional Param
-    ) -> b.op.Outcome:
-
-        failed = b_io.eh.badOutcome
-        callParamsDict = {'materializer': materializer, }
-        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
-            return failed(cmndOutcome)
-        materializer = csParam.mappedValue('materializer', materializer)
-####+END:
-        if self.cmndDocStr(f""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  A starting point command.
-        #+end_org """): return(cmndOutcome)
-
-        self.captureRunStr(""" #+begin_org
-#+begin_src sh :results output :session shared
-  facter-assemble.cs -i roPerfSapCreate
+  facterInv-assemble.cs -i fullUpdate
 #+end_src
 #+RESULTS:
 #+begin_example
 #+end_example
         #+end_org """)
 
-        # The performer's binding, from the Materializer and the platform's character (cbaMaterializer).
-        try:
-            perfIpAddr, accessControl = cbaMaterializer.rpycPerfBinding(materializer)
-        except ValueError as exc:
-            return b_io.eh.problem_usageError_wOp(cmndOutcome, str(exc))
-
-        if b.subProc.WOpW(invedBy=self, log=1).bash(
-                f"""facter-roPerf.cs --svcName="svcFacter" --perfName="me" --rosmu="facter-roPerf.cs" """
-                f"""--perfIpAddr="{perfIpAddr}" --accessControl="{accessControl}"  -i ro_sapCreate""",
-        ).isProblematic():  return(b_io.eh.badOutcome(cmndOutcome))
+        if roInvSapCreate().pyCmnd().isProblematic():
+            return(b_io.eh.badOutcome(cmndOutcome))
 
         return cmndOutcome
+
 
 ####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "roInvSapCreate" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
 """ #+begin_org
@@ -342,58 +253,38 @@ class roInvSapCreate(cs.Cmnd):
 
         return cmndOutcome
 
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "verify" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "materializer" :argsMin 0 :argsMax 0 :pyInv ""
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "verify" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<verify>>  =verify= parsOpt=materializer ro=cli   [[elisp:(org-cycle)][| ]]
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<verify>>  =verify= ro=cli   [[elisp:(org-cycle)][| ]]
 #+end_org """
 class verify(cs.Cmnd):
     cmndParamsMandatory = [ ]
-    cmndParamsOptional = [ 'materializer', ]
+    cmndParamsOptional = [ ]
     cmndArgsLen = {'Min': 0, 'Max': 0,}
 
     @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
     def cmnd(self,
              rtInv: cs.RtInvoker,
              cmndOutcome: b.op.Outcome,
-             materializer: typing.Optional[str]=None,  # Cs Optional Param
     ) -> b.op.Outcome:
 
         failed = b_io.eh.badOutcome
-        callParamsDict = {'materializer': materializer, }
+        callParamsDict = {}
         if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
             return failed(cmndOutcome)
-        materializer = csParam.mappedValue('materializer', materializer)
 ####+END:
         if self.cmndDocStr(f""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]] Read-only. The unit facter is active, the performer listens at svcFacter's
-banna port only where cbaMaterializer.rpycPerfBinding says (loopback on Generic-Public), and facter-roInv.cs gets
-os.name from it. Last line: facter verify: ok|fail.
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]] Read-only. facter-roInv.cs gets os.name from the performer here (perfName=here),
+through the invoker's SAP. That the performer runs and where it listens is facterPerf's verify.
+Last line: facterInv verify: ok|fail.
         #+end_org """): return(cmndOutcome)
 
         import subprocess
-        import ipaddress
-        from bisos.banna import tcpPorts
 
-        portNu = tcpPorts.tcpPortsAssignedList.tcpPortsList['svcFacter'].portNu
         checks = []
 
         def run(cmndStr):
             return subprocess.run(cmndStr, shell=True, capture_output=True, text=True)
-
-        isActive = run("systemctl is-active facter").stdout.strip()
-        checks.append(("unit facter active", isActive == "active", isActive))
-
-        try:
-            perfIpAddr, accessControl = cbaMaterializer.rpycPerfBinding(materializer)
-        except ValueError as exc:
-            perfIpAddr, accessControl = None, str(exc)
-        listening = run(f"ss -ltnH 'sport = :{portNu}'").stdout.split()
-        addrs = [each.rsplit(':', 1)[0].strip('[]') for each in listening if each.endswith(f":{portNu}")]
-        if accessControl == "loopback":
-            bound = bool(addrs) and all(ipaddress.ip_address(each).is_loopback for each in addrs)
-        else:
-            bound = bool(addrs) and all(each == perfIpAddr for each in addrs)
-        checks.append((f"performer at {perfIpAddr} ({accessControl}), port {portNu}", bound, " ".join(addrs) or "not listening"))
 
         factOut = run('facter-roInv.cs -i factName --perfName="here" os.name').stdout.strip()
         checks.append(("facter-roInv.cs factName os.name", "'os.name'" in factOut, factOut.splitlines()[-1] if factOut else "no output"))
@@ -401,7 +292,7 @@ os.name from it. Last line: facter verify: ok|fail.
         for name, ok, detail in checks:
             print(f"{'ok  ' if ok else 'FAIL'} {name}: {detail}")
         allOk = all(ok for _, ok, _ in checks)
-        print(f"facter verify: {'ok' if allOk else 'fail'}")
+        print(f"facterInv verify: {'ok' if allOk else 'fail'}")
 
         return cmndOutcome.set(opResults=allOk)
 

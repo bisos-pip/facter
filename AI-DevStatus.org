@@ -26,6 +26,12 @@ Note to a fresh Claude: this file is intentionally sparse at project start.
 Fill in the sections below when asked to update, following the structure provided.
 
 * Current State
+  <2026-12-30 Wed> (from a bisos-pip/av session; AI-WorkPlan.org 2.9; not released) Perf and Inv are two
+  capabilities (Mohsen): =facterPerf-cbs.pcs= / =facterPerf-assemble.cs= (the performer's SAP and the unit
+  facter; materializers collective and site) and =facterInv-cbs.pcs= / =facterInv-assemble.cs= (the invoker's
+  SAP, perfName =here=; =induct=, no sbom), in place of =facter-cbs.pcs= / =facter-assemble.cs=, which made both.
+  The leaves are =collective/rpyc/facterPerf/= and the new =collective/rpyc/facterInv/= (walked after it),
+  with bootstraps (=pp("bisos.facter")=): they need a release carrying the new files. Panel updated.
   2026-12-28: the CMDB over facter and siteRegistrars (NetBox in bisos.netbox) is planned centrally in
   bisos-pip/cmdb AI-WorkPlan.org; its Stage 3 carries the rpyc site binding and the walk.
   2026-12-28 (2.5): the Materializer (bisos.capability =cbaMaterializer=) selects the

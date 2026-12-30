@@ -70,15 +70,17 @@ requires = [
 # b:py3:pypi:setup/scripts :comment
 ####+BEGIN: b:py3:pypi:setup/scripts :comment ""
 
-scripts = [
-'bin/facter-assemble.cs',
-'bin/facter-cbs.pcs',
-'bin/facter.cs',
+scripts = [ 
 'bin/facter-roInv.cs',
-'bin/facter-roPerf.cs',
 'bin/facter-roPerf-sysd.pcs',
+'bin/facter-roPerf.cs',
 'bin/facter-sbom.pcs',
 'bin/facter-svc.cs',
+'bin/facter.cs',
+'bin/facterInv-assemble.cs',
+'bin/facterInv-cbs.pcs',
+'bin/facterPerf-assemble.cs',
+'bin/facterPerf-cbs.pcs',
 ]
 ####+END:
 
